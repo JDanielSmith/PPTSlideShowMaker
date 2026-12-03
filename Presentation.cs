@@ -14,7 +14,7 @@ internal sealed class Presentation
 
 	public TimeSpan TransitionDuration { get; init; } = TimeSpan.FromSeconds(0.85);
 
-	public PPT.PpEntryEffect TransitionEntryEffect
+	public static PPT.PpEntryEffect TransitionEntryEffect
 	{
 		set { Slides.TransitionEntryEffect = value; }
 	}

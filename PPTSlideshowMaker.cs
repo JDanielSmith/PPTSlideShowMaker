@@ -1,13 +1,13 @@
 ﻿using PPT = Microsoft.Office.Interop.PowerPoint;
 
-internal class PPTSlideshowMaker
+internal sealed class PPTSlideshowMaker
 {
 	// https://learn.microsoft.com/en-us/office/vba/api/powerpoint.application.run
-	readonly PPT.Application application = new PPT.Application();
+	readonly PPT.Application application = new();
 	readonly Presentation presentation;
 	readonly Settings settings;
 	readonly DirectoryInfo directoryInfo;
-	readonly IList<string> files = new List<string>();
+	readonly List<string> files = [];
 	string? backgroundMusic;
 
 	const string VideoExtension = @".m4v";
@@ -103,7 +103,7 @@ internal class PPTSlideshowMaker
 		var titleSlideTime = presentation.TitleAdvanceTime + presentation.TransitionDuration;
 		var pictureSlidesTime = presentation.MediaLength - titleSlideTime;
 
-		int slides = files.Count();
+		int slides = files.Count;
 		var pictureSlideTime = (pictureSlidesTime / slides) - presentation.TransitionDuration;
 		presentation.SlideAdvanceTime = (float)pictureSlideTime.TotalSeconds;
 

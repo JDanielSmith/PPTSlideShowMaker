@@ -10,7 +10,7 @@
 	public static bool IsShortcut(string path)
 	{
 		var extension = Path.GetExtension(path);
-		return String.Equals(extension, ".lnk", StringComparison.InvariantCultureIgnoreCase);
+		return String.Equals(extension, ".lnk", StringComparison.OrdinalIgnoreCase);
 	}
 	public static string Resolve(string path)
 	{
